@@ -1,5 +1,6 @@
 [global]
-    font = System San Francisco Display 10
+    # font = System San Francisco Display 12
+    font = Overpass Nerd Font 12
     
     # Allow a small subset of html markup:
     #   <b>bold</b>
@@ -11,7 +12,7 @@
     # <http://developer.gnome.org/pango/stable/PangoMarkupFormat.html>.
     # If markup is not allowed, those tags will be stripped out of the
     # message.
-    allow_markup = yes
+    # allow_markup = yes
     
     # The format of the message.  Possible variables are:
     #   %a  appname
@@ -37,7 +38,7 @@
     # window allows bounces back and forth.
     # This option conflicts with "word_wrap".
     # Set to 0 to disable.
-    bounce_freq = 0
+    # bounce_freq = 0
     
     # Show age of message if message is older than show_age_threshold
     # seconds.
@@ -64,7 +65,11 @@
     # the top and down respectevly.
     # The width can be negative.  In this case the actual width is the
     # screen width minus the width defined in within the geometry option.
-    geometry = "450x5-10+34"
+    # geometry = "0x5-10+40"
+    # width = 0
+    # height = 5
+    origin = top-right 
+    offset = 10x44
 
     
     # Shrink window if it's smaller than the width.  Will be ignored if
@@ -134,7 +139,7 @@
     # Print a notification on startup.
     # This is mainly for error detection, since dbus (re-)starts dunst
     # automatically after a crash.
-    startup_notification = true
+    # startup_notification = true
     
     # dmenu path.
     dmenu = /usr/bin/dmenu -p dunst:
@@ -146,13 +151,7 @@
     icon_position = left
 
     # Paths to default icons.
-    icon_folders = /usr/share/icons/Arc/status/16/:/usr/share/icons/Arc/devices/16/:/usr/share/icons/Arc/emblems/16/
-
-[frame]
-    width = 3
-    color = "#002b36"
-
-[shortcuts]
+    # icon_folders = /usr/share/icons/Arc/status/16/:/usr/share/icons/Arc/devices/16/:/usr/share/icons/Arc/emblems/16/
 
     # Shortcuts are specified as [modifier+][modifier+]...key
     # Available modifiers are "ctrl", "mod1" (the alt-key), "mod2",
@@ -188,6 +187,22 @@
     foreground = "#eee8d5"
     timeout = 0
 
+[global]
+frame_color = "#8aadf4"
+separator_color= frame
+
+[urgency_low]
+background = "#24273a"
+foreground = "#cad3f5"
+
+[urgency_normal]
+background = "#24273a"
+foreground = "#cad3f5"
+
+[urgency_critical]
+background = "#24273a"
+foreground = "#cad3f5"
+frame_color = "#f5a97f"
 
 # Every section that isn't one of the above is interpreted as a rules to
 # override settings for certain messages.
