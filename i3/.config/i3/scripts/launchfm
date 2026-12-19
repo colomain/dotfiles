@@ -1,8 +1,10 @@
-#!/bin/sh
+#!/bin/bash
 
 unamestr=`uname -n`
 if [[ $unamestr == solus-* ]]; then
 	nautilus --no-desktop
+elif [[ $unamestr == beasty ]]; then
+  nemo ~/Downloads
 else
 	pcmanfm
 fi
