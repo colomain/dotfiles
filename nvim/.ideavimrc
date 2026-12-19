@@ -1,7 +1,7 @@
-let mapleader = ","
+let mapleader = " "
 
-Plug 'tpope/vim-surround'
-Plug 'terryma/vim-multiple-cursors'
+nmap s <Action>(flash.search)
+xmap s <Action>(flash.search)
 
 " source ~/.config/nvim/init.vim
 " Clone paragraph with cp. This will copy the paragraph your cursor is on then
@@ -13,22 +13,18 @@ noremap <leader>f ciwfalse<esc>
 
 " Pasting from yank history
 nnoremap <leader>p :action PasteMultiple<CR>
-" noremap <leader>p "+P<esc>
-noremap <leader>y "+y<esc>
 
-" xnoremap p pgvy
-xnoremap p "_dP
+" delete without yanking
+nnoremap <leader>d \"_d
+vnoremap <leader>d \"_d
 
+" replace currently selected text with default register without yanking it
+vnoremap <leader>p \"_dP
 
-nnoremap  <leader>;;  :action CommentByLineComment<CR>
-vnoremap  <leader>;   :action CommentByLineComment<CR>
-
-
+set multicursor
 set number				" Enable line numbers
 set relativenumber		" Enable line relative numbers
-
-set surround
-set multiple-cursors
+set which-key
 set sneak
 
 set history=1000
@@ -37,13 +33,14 @@ set noerrorbells
 set incsearch " Highlight search results when typing
 set hlsearch " Highlight search results
 " for yanking to clipboard
-set clipboard+=unnamed
+set clipboard+=unnamedplus
 set scrolloff=3 " Display at least 3 lines around you cursor
 
 set ignorecase " Ignore case when searching
 set smartcase " If there is an uppercase in your search term
 
 nnoremap <C-l> :<C-u>nohlsearch<CR><C-l>
+nnoremap <leader><enter> :<C-u>nohlsearch<CR><C-l>
 
 " Apply macros with Q
 nnoremap Q @q
@@ -54,6 +51,8 @@ nnoremap gcc  :action CommentByLineComment<CR>
 nnoremap <leader>cc :action CommentByLineComment<CR>
 vmap <leader>cc :action CommentByLineComment<CR>
 vmap <leader>cb :action CommentByBlockComment<CR>
+nnoremap  <leader>;;  :action CommentByLineComment<CR>
+vnoremap  <leader>;   :action CommentByLineComment<CR>
 
 " Menus
 nnoremap <leader>m :action ActivateProjectToolWindow<CR>
