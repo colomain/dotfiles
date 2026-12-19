@@ -1,0 +1,39 @@
+[env]
+TERM = "xterm-256color"
+
+[window]
+padding.x = 10
+padding.y = 10
+
+decorations = "Buttonless"
+
+# opacity = 1
+# blur = true
+
+option_as_alt = "Both"
+
+[font]
+# normal.family = "MesloLGS Nerd Font Mono"
+# normal.family = "JetBrainsMono Nerd Font"
+normal.family = "BlexMono Nerd Font"
+normal.style = "Regular"
+
+size = 13
+
+[[hints.enabled]]
+regex = "/[^\n ]+\\.scala:\\d+:\\d+"
+command = { program = "sh", args = [ "-c", "path_full=$0; file=${path_full%%:*}; rest=${path_full#*:}; line=${rest%%:*}; col=${rest#*:}; idea --line $line --column $col $file"] }
+post_processing = true
+mouse.enabled = true
+mouse.mods = "Control" # This allows you to Ctrl + Click
+
+
+[keyboard]
+# Backspace must send DEL (^? / \u007f) to match ghostty and terminfo (kbs=^?).
+# ghostty sends ^? by default; alacritty/kitty send ^H by default.
+# With ^H, vim's t_kb="\<Del>" doesn't match and the <C-h> workaround mapping
+# (<Left><Del>) causes the "move left then delete another char" bug.
+bindings = [
+  { key = "Backspace", chars = "\u007f" },
+  # { key = "Backspace", chars = "\u0008" }
+]
