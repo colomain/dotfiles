@@ -241,4 +241,25 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="/home/jmmartinez/.local/bin:$PATH"
 
 
+# pnpm
+export PNPM_HOME='/home/jmmartinez/.local/share/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+# Fix backspace deleting two characters.
+# Ghostty sends ^? (DEL) which matches terminfo (kbs=^?). Kitty & Alacritty send ^H (BS).
+# Set stty erase to ^? so Ghostty's backspace is consumed by the line driver (1 deletion).
+# Bind ^H in zle so Kitty/Alacritty backspace is handled once by the shell (1 deletion).
+# Backspace code must match what the terminal sends.
+# ghostty sends ^? (DEL) by default; alacritty is configured to send ^? too.
+# Never bind both codes — that causes the double-delete.
+stty erase $'\177' 2>/dev/null
+bindkey '^?' backward-delete-char
+bindkey '^[[3~' delete-char
+
+
+
 [[ -f ~/.secrets.zsh ]] && source ~/.secrets.zsh  # untracked secrets
