@@ -240,3 +240,5 @@ export PATH="$HOME/.local/bin:$PATH"
 # Added by codebase-memory-mcp install
 export PATH="/home/jmmartinez/.local/bin:$PATH"
 
+
+[[ -f ~/.secrets.zsh ]] && source ~/.secrets.zsh  # untracked secrets
