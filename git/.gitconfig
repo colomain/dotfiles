@@ -1,9 +1,11 @@
 [user]
 	name = Josep Maria Martinez
-	email = extern.jose-maria.martinez@europcar.com
+	email = jmmartinez@asmtch.com
 [core]
 	autocrlf = input
 	safecrlf = true
+	excludesFile = ~/.gitignore
+	hooksPath = /home/jmmartinez/.git-hooks
 [alias]
   co = checkout
   ci = commit
@@ -27,3 +29,5 @@
 	required = true
 [init]
 	defaultBranch = main
+[rerere]
+	enabled = true
